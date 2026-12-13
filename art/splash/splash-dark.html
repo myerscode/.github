@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>myerscode splash</title>
+<style>
+  /* Fonts and colours are the ones the myerscode.com header uses. */
+  @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("sg-500.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("sg-700.woff2") format("woff2"); }
+
+  :root {
+    --raspberry: #ee005a;
+    --orchid: #a855f7;
+    --deepspace: #012641;
+    --deepspace-dark: #011a2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+
+  .splash {
+    position: relative;
+    width: 1280px;
+    height: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    background: radial-gradient(ellipse at 50% 40%, var(--deepspace) 0%, var(--deepspace-dark) 70%);
+    overflow: hidden;
+  }
+
+  /* Static grid over the whole background, no animation. */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center center;
+  }
+
+  /* The header wordmark from Header.astro, scaled from 1.5rem to 7.5rem. */
+  .brand {
+    position: relative;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 7.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+    color: #fff;           /* dark theme: name is white */
+  }
+  .brand-slash { color: var(--raspberry); font-weight: 500; display: inline-block; }
+  /* Breathing room between each slash and the name. */
+  .brand-slash:first-child { margin-right: .12em; }
+  .brand-slash:last-child { margin-left: .12em; }
+
+  .mark { position: relative; width: 130px; height: auto; display: block; }
+</style>
+</head>
+<body>
+  <div class="splash">
+    <div class="grid"></div>
+
+    <div class="brand"><span class="brand-slash">/</span><span class="brand-name">myerscode</span><span class="brand-slash">/</span></div>
+
+    <!-- The M mark, same paths as myerscode.com's favicon and logo. -->
+    <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="-60 -20 1320 640" role="img" aria-label="myerscode M logo">
+      <path fill="#ee005a" d="M135.063,551.864l-92.158-92.158c-8.629-8.629-8.629-22.62,0-31.249L421.848,49.514c8.629-8.629,22.62-8.629,31.249,0l92.158,92.158c8.629,8.629,8.629,22.62,0,31.249L166.312,551.864C157.683,560.494,143.692,560.494,135.063,551.864z"/>
+      <path fill="#ee005a" d="M1157.918,425.746L853.646,121.474l-0.447,0.447l-73.786-73.786c-8.629-8.629-22.62-8.629-31.249,0L373.245,423.055c-8.629,8.629-8.629,22.62,0,31.249l92.158,92.158c8.629,8.629,22.62,8.629,31.249,0l102.594-102.594l105.509,105.509c8.149,8.149,21.361,8.149,29.51,0l96.132-96.132c8.149-8.149,8.149-21.361,0-29.51L724.889,318.225L762,281.113l270.275,270.275c7.532,7.532,19.743,7.532,27.275,0l98.368-98.368C1165.45,445.489,1165.45,433.278,1157.918,425.746z"/>
+    </svg>
+  </div>
+</body>
+</html>
