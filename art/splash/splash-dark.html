@@ -17,30 +17,19 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  html, body { width: 1100px; height: 360px; overflow: hidden; }
 
   .splash {
     position: relative;
-    width: 1280px;
-    height: 640px;
+    width: 1100px;
+    height: 360px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 64px;
-    background: radial-gradient(ellipse at 50% 40%, var(--deepspace) 0%, var(--deepspace-dark) 70%);
+    gap: 44px;
+    background: transparent;
     overflow: hidden;
-  }
-
-  /* Static grid over the whole background, no animation. */
-  .grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    background-position: center center;
   }
 
   /* The header wordmark from Header.astro, scaled from 1.5rem to 7.5rem. */
@@ -65,7 +54,6 @@
 </head>
 <body>
   <div class="splash">
-    <div class="grid"></div>
 
     <div class="brand"><span class="brand-slash">/</span><span class="brand-name">myerscode</span><span class="brand-slash">/</span></div>
 
